@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Reading Worksheet: Visual Culture</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+        }
+        .section-title {
+            text-decoration: underline;
+            font-size: 1.5rem;
+        }
+        .task-type-title {
+            border-bottom: 2px solid #e5e7eb;
+        }
+        .correct {
+            border-left: 5px solid #10b981;
+            background-color: #f0fdf4;
+        }
+        .incorrect {
+            border-left: 5px solid #ef4444;
+            background-color: #fef2f2;
+        }
+        /* Inline highlighting for Task 3 */
+        .correct-inline {
+            background-color: #dcfce7 !important;
+            border: 1px solid #10b981 !important;
+        }
+        .incorrect-inline {
+            background-color: #fee2e2 !important;
+            border: 1px solid #ef4444 !important;
+        }
+        #timerDisplay {
+            font-variant-numeric: tabular-nums;
+        }
+        label {
+            cursor: pointer;
+        }
+        .word-box {
+            border: 2px dashed #6366f1;
+            background-color: #eef2ff;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto bg-white shadow-xl rounded-lg p-6 md:p-10">
+
+        <h1 class="text-3xl font-extrabold text-center text-gray-800 mb-2 uppercase">Unit 6: Information Design</h1>
+        <h2 class="text-xl font-bold text-center text-indigo-600 mb-6 italic">Reading 2: Visual Culture (pages 136-138)</h2>
+
+        <!-- TIMER AND SCORE DISPLAY -->
+        <div class="flex justify-between items-center mb-6 p-3 bg-gray-100 rounded-lg shadow-inner">
+            <div class="flex items-center space-x-2 font-bold text-gray-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span id="timerDisplay" class="text-xl">07:00</span>
+            </div>
+            <div id="scoreDisplay" class="text-lg font-bold text-indigo-600">
+                Score: 0 / 25
+            </div>
+        </div>
+
+        <form id="quizForm">
+            
+            <!-- SECTION 1: Matching Headings (Q1-5) -->
+            <div id="task1" class="mb-10 p-4 border rounded-lg bg-indigo-50/50">
+                <h2 class="text-xl font-bold task-type-title pb-1 mb-4 text-indigo-700">Questions 1 to 5: Matching Headings</h2>
+                <p class="mb-4 text-sm text-gray-600">Choose a suitable title for each paragraph (C-G) from the headings list. Write the <strong>correct number</strong> (1-5).</p>
+                
+                <div class="word-box p-4 rounded-lg mb-6 grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+                    <p><strong>1.</strong> The significance of shapes</p>
+                    <p><strong>2.</strong> Use of varied visuals for similar stories</p>
+                    <p><strong>3.</strong> Differences in visuals and views</p>
+                    <p><strong>4.</strong> The varied meanings of colors</p>
+                    <p><strong>5.</strong> The role of orientation</p>
+                </div>
+
+                <div class="space-y-3">
+                    <div id="q1-container" class="flex items-center justify-between p-2 bg-white rounded shadow-sm">
+                        <span class="font-medium text-gray-700">1. Paragraph C =</span>
+                        <input type="text" name="q1" class="w-16 border rounded p-1 text-center font-bold border-indigo-300">
+                    </div>
+                    <div id="q2-container" class="flex items-center justify-between p-2 bg-white rounded shadow-sm">
+                        <span class="font-medium text-gray-700">2. Paragraph D =</span>
+                        <input type="text" name="q2" class="w-16 border rounded p-1 text-center font-bold border-indigo-300">
+                    </div>
+                    <div id="q3-container" class="flex items-center justify-between p-2 bg-white rounded shadow-sm">
+                        <span class="font-medium text-gray-700">3. Paragraph E =</span>
+                        <input type="text" name="q3" class="w-16 border rounded p-1 text-center font-bold border-indigo-300">
+                    </div>
+                    <div id="q4-container" class="flex items-center justify-between p-2 bg-white rounded shadow-sm">
+                        <span class="font-medium text-gray-700">4. Paragraph F =</span>
+                        <input type="text" name="q4" class="w-16 border rounded p-1 text-center font-bold border-indigo-300">
+                    </div>
+                    <div id="q5-container" class="flex items-center justify-between p-2 bg-white rounded shadow-sm">
+                        <span class="font-medium text-gray-700">5. Paragraph G =</span>
+                        <input type="text" name="q5" class="w-16 border rounded p-1 text-center font-bold border-indigo-300">
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2: True/False/Not Given (Q6-10) -->
+            <div id="task2" class="mb-10 p-4 border rounded-lg bg-green-50/50">
+                <h2 class="text-xl font-bold task-type-title pb-1 mb-4 text-green-700">Questions 6 to 10: TRUE / FALSE / NOT GIVEN</h2>
+                <div class="space-y-4">
+                    <div id="q6-container" class="p-3 bg-white rounded shadow-sm">
+                        <p class="font-medium text-gray-800 mb-2">6. We usually associate words with language.</p>
+                        <div class="flex space-x-4">
+                            <label><input type="radio" name="q6" value="T"> T</label>
+                            <label><input type="radio" name="q6" value="F"> F</label>
+                            <label><input type="radio" name="q6" value="NG"> NG</label>
+                        </div>
+                    </div>
+                    <div id="q7-container" class="p-3 bg-white rounded shadow-sm">
+                        <p class="font-medium text-gray-800 mb-2">7. Both audio and visuals are part of communication.</p>
+                        <div class="flex space-x-4">
+                            <label><input type="radio" name="q7" value="T"> T</label>
+                            <label><input type="radio" name="q7" value="F"> F</label>
+                            <label><input type="radio" name="q7" value="NG"> NG</label>
+                        </div>
+                    </div>
+                    <div id="q8-container" class="p-3 bg-white rounded shadow-sm">
+                        <p class="font-medium text-gray-800 mb-2">8. Red in western culture has negative meaning.</p>
+                        <div class="flex space-x-4">
+                            <label><input type="radio" name="q8" value="T"> T</label>
+                            <label><input type="radio" name="q8" value="F"> F</label>
+                            <label><input type="radio" name="q8" value="NG"> NG</label>
+                        </div>
+                    </div>
+                    <div id="q9-container" class="p-3 bg-white rounded shadow-sm">
+                        <p class="font-medium text-gray-800 mb-2">9. Culture does not influence shapes in visual information.</p>
+                        <div class="flex space-x-4">
+                            <label><input type="radio" name="q9" value="T"> T</label>
+                            <label><input type="radio" name="q9" value="F"> F</label>
+                            <label><input type="radio" name="q9" value="NG"> NG</label>
+                        </div>
+                    </div>
+                    <div id="q10-container" class="p-3 bg-white rounded shadow-sm">
+                        <p class="font-medium text-gray-800 mb-2">10. Rounded corners in typography are more acceptable among western cultures.</p>
+                        <div class="flex space-x-4">
+                            <label><input type="radio" name="q10" value="T"> T</label>
+                            <label><input type="radio" name="q10" value="F"> F</label>
+                            <label><input type="radio" name="q10" value="NG"> NG</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3: Gap Fill with Word Box (Q11-15) -->
+            <div id="task3" class="mb-10 p-4 border rounded-lg bg-pink-50/50">
+                <h2 class="text-xl font-bold task-type-title pb-1 mb-4 text-pink-700">Questions 11 to 15: Gap Fill</h2>
+                <div class="word-box p-3 rounded-lg mb-6 flex flex-wrap gap-4 justify-center font-bold text-indigo-800 italic">
+                    <span>differences</span> <span>observed</span> <span>believes</span> <span>varies</span> <span>culture</span> <span>outcome</span> <span>emphasize</span>
+                </div>
+                <div class="bg-white p-6 rounded shadow-sm leading-relaxed text-gray-800">
+                    There are different factors that influence design. Cultural 
+                    <input type="text" name="q11" id="q11" class="border-b-2 border-pink-300 focus:outline-none w-32 text-center" placeholder="11"> 
+                    are believed to be an influence. It has been 
+                    <input type="text" name="q12" id="q12" class="border-b-2 border-pink-300 focus:outline-none w-32 text-center" placeholder="12"> 
+                    by a Brazilian designer who works in New York. Sports reporting 
+                    <input type="text" name="q13" id="q13" class="border-b-2 border-pink-300 focus:outline-none w-32 text-center" placeholder="13"> 
+                    in both Brazil and the United States. Moreover, he 
+                    <input type="text" name="q14" id="q14" class="border-b-2 border-pink-300 focus:outline-none w-32 text-center" placeholder="14"> 
+                    that contrary to Brazilians, Americans are really into data. Thus, the 
+                    <input type="text" name="q15" id="q15" class="border-b-2 border-pink-300 focus:outline-none w-32 text-center" placeholder="15"> 
+                    is reliant on infographics.
+                </div>
+            </div>
+
+            <!-- SECTION 4: Multiple Choice (Q16-20) -->
+            <div id="task4" class="mb-10 p-4 border rounded-lg bg-blue-50/50">
+                <h2 class="text-xl font-bold task-type-title pb-1 mb-4 text-blue-700">Questions 16 to 20: Multiple Choice</h2>
+                <div class="space-y-4">
+                    <div id="q16-container" class="p-3 bg-white rounded shadow-sm">
+                        <p class="font-medium text-gray-800 mb-2">16. Adonis Durado states that there is a huge ________ of orientation.</p>
+                        <div class="space-y-1 pl-4">
+                            <label class="block"><input type="radio" name="q16" value="A"> A. variety</label>
+                            <label class="block"><input type="radio" name="q16" value="B"> B. similarity</label>
+                            <label class="block"><input type="radio" name="q16" value="C"> C. emphasis</label>
+                        </div>
+                    </div>
+                    <div id="q17-container" class="p-3 bg-white rounded shadow-sm">
+                        <p class="font-medium text-gray-800 mb-2">17. Al Jazeera Arabic presents a strong visual communication through its intense...</p>
+                        <div class="space-y-1 pl-4">
+                            <label class="block"><input type="radio" name="q17" value="A"> A. font shape of the text</label>
+                            <label class="block"><input type="radio" name="q17" value="B"> B. background and color of the image</label>
+                            <label class="block"><input type="radio" name="q17" value="C"> C. typography of the Arabic alphabet</label>
+                        </div>
+                    </div>
+                    <div id="q18-container" class="p-3 bg-white rounded shadow-sm">
+                        <p class="font-medium text-gray-800 mb-2">18. Parallelism between the Chinese characters and the visual choices can be identified.</p>
+                        <div class="space-y-1 pl-4">
+                            <label class="block"><input type="radio" name="q18" value="A"> A. Preferences</label>
+                            <label class="block"><input type="radio" name="q18" value="B"> B. Differences</label>
+                            <label class="block"><input type="radio" name="q18" value="C"> C. Parallelism</label>
+                        </div>
+                    </div>
+                    <div id="q19-container" class="p-3 bg-white rounded shadow-sm">
+                        <p class="font-medium text-gray-800 mb-2">19. It is thought that Chinese visuals are strongly influenced by...</p>
+                        <div class="space-y-1 pl-4">
+                            <label class="block"><input type="radio" name="q19" value="A"> A. many elements</label>
+                            <label class="block"><input type="radio" name="q19" value="B"> B. Chinese writing</label>
+                            <label class="block"><input type="radio" name="q19" value="C"> C. visual cultures</label>
+                        </div>
+                    </div>
+                    <div id="q20-container" class="p-3 bg-white rounded shadow-sm">
+                        <p class="font-medium text-gray-800 mb-2">20. Who remarks that occasionally what we perceive as incorrect is in contrast with our perspective?</p>
+                        <div class="space-y-1 pl-4">
+                            <label class="block"><input type="radio" name="q20" value="A"> A. Durado</label>
+                            <label class="block"><input type="radio" name="q20" value="B"> B. López</label>
+                            <label class="block"><input type="radio" name="q20" value="C"> C. Antonopoulos</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 5: Short Answers (Q21-25) -->
+            <div id="task5" class="mb-10 p-4 border rounded-lg bg-orange-50/50">
+                <h2 class="text-xl font-bold task-type-title pb-1 mb-4 text-orange-700">Questions 21 to 25: Short Answers</h2>
+                <p class="mb-4 italic text-sm text-gray-600">Write no more than <strong>TWO WORDS AND/OR A NUMBER</strong> for each answer.</p>
+                <div class="space-y-4">
+                    <div id="q21-container" class="p-3 bg-white rounded shadow-sm">
+                        <label class="block font-medium text-gray-800 mb-1">21. Cultural ________ influence the amount and type of infographics.</label>
+                        <input type="text" name="q21" class="w-full border rounded p-2 focus:ring-orange-400 focus:outline-none">
+                    </div>
+                    <div id="q22-container" class="p-3 bg-white rounded shadow-sm">
+                        <label class="block font-medium text-gray-800 mb-1">22. Which color was preferred for the business section of a newspaper in South Africa?</label>
+                        <input type="text" name="q22" class="w-full border rounded p-2 focus:ring-orange-400 focus:outline-none">
+                    </div>
+                    <div id="q23-container" class="p-3 bg-white rounded shadow-sm">
+                        <label class="block font-medium text-gray-800 mb-1">23. Where is Al Jazeera English news publication based?</label>
+                        <input type="text" name="q23" class="w-full border rounded p-2 focus:ring-orange-400 focus:outline-none">
+                    </div>
+                    <div id="q24-container" class="p-3 bg-white rounded shadow-sm">
+                        <label class="block font-medium text-gray-800 mb-1">24. What could be clearly seen between Chinese characters and visual preferences?</label>
+                        <input type="text" name="q24" class="w-full border rounded p-2 focus:ring-orange-400 focus:outline-none">
+                    </div>
+                    <div id="q25-container" class="p-3 bg-white rounded shadow-sm">
+                        <label class="block font-medium text-gray-800 mb-1">25. Who believes that contrary to Brazilians, the Americans are into data?</label>
+                        <input type="text" name="q25" class="w-full border rounded p-2 focus:ring-orange-400 focus:outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submission Button -->
+            <div class="mt-8 pt-4 border-t border-gray-300 text-center">
+                <button type="button" id="checkButton" onclick="checkAnswers()" class="px-8 py-3 bg-indigo-600 text-white font-bold rounded-full shadow-lg hover:bg-indigo-700 transition duration-300 transform hover:scale-105">
+                    Check Answers
+                </button>
+            </div>
+        </form>
+
+        <!-- Footer Resource Info -->
+        <p class="text-sm text-gray-500 mt-8 pt-4 border-t border-gray-100 text-center italic">
+            Resource: Muhammad Shahzad_utas_2025-2026
+        </p>
+    </div>
+
+    <script>
+        const TIME_LIMIT_SECONDS = 7 * 60;
+        let timePassed = 0;
+        let timerInterval = null;
+        const totalQuestions = 25;
+
+        // Correct Answer Key
+        const correctAnswers = {
+            q1: "4", q2: "1", q3: "5", q4: "2", q5: "3",
+            q6: "T", q7: "NG", q8: "T", q9: "F", q10: "T",
+            q11: "difference", q12: "observed", q13: "varies", q14: "believes", q15: "outcome",
+            q16: "A", q17: "C", q18: "C", q19: "B", q20: "B",
+            q21: "differences", q22: "blue", q23: "qatar", q24: "parallelism", q25: "felipe memoria"
+        };
+
+        function formatTime(seconds) {
+            const m = Math.floor(seconds / 60).toString().padStart(2, '0');
+            const s = (seconds % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timePassed++;
+                const timeLeft = TIME_LIMIT_SECONDS - timePassed;
+                const display = document.getElementById('timerDisplay');
+                if (display) display.textContent = formatTime(timeLeft);
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    checkAnswers();
+                }
+            }, 1000);
+        }
+
+        function checkAnswers() {
+            clearInterval(timerInterval);
+            let score = 0;
+            const form = document.getElementById('quizForm');
+
+            Object.keys(correctAnswers).forEach(qId => {
+                const container = document.getElementById(`${qId}-container`);
+                const inputElement = form.querySelector(`[name="${qId}"]`);
+                
+                let isCorrect = false;
+                const expected = correctAnswers[qId].toLowerCase().trim();
+
+                // Handle Radio
+                const radios = form.querySelectorAll(`input[name="${qId}"][type="radio"]`);
+                if (radios.length > 0) {
+                    const checked = form.querySelector(`input[name="${qId}"]:checked`);
+                    if (checked && checked.value.toLowerCase() === expected) isCorrect = true;
+                } else {
+                    // Handle Text Inputs
+                    if (inputElement && inputElement.value.toLowerCase().trim() === expected) isCorrect = true;
+                }
+
+                if (isCorrect) score++;
+
+                // Styling logic
+                if (container) {
+                    if (isCorrect) {
+                        container.classList.add('correct');
+                        container.classList.remove('incorrect');
+                    } else {
+                        container.classList.add('incorrect');
+                        container.classList.remove('correct');
+                    }
+                } else if (inputElement) {
+                    // Special handling for Task 3 inline inputs
+                    if (isCorrect) {
+                        inputElement.classList.add('correct-inline');
+                        inputElement.classList.remove('incorrect-inline');
+                    } else {
+                        inputElement.classList.add('incorrect-inline');
+                        inputElement.classList.remove('correct-inline');
+                    }
+                }
+            });
+
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            if (scoreDisplay) scoreDisplay.textContent = `Score: ${score} / ${totalQuestions}`;
+            
+            const resultBox = document.createElement('div');
+            resultBox.className = "fixed top-10 left-1/2 transform -translate-x-1/2 bg-indigo-600 text-white p-6 rounded-lg shadow-2xl z-50 text-center animate-bounce";
+            resultBox.innerHTML = `<h3 class="text-2xl font-bold mb-2">Quiz Complete!</h3><p class="text-xl">Your Score: ${score} / ${totalQuestions}</p><button onclick="this.parentElement.remove()" class="mt-4 bg-white text-indigo-600 px-4 py-1 rounded font-bold">Close</button>`;
+            document.body.appendChild(resultBox);
+        }
+
+        document.addEventListener('DOMContentLoaded', startTimer);
+    </script>
+</body>
+</html>
